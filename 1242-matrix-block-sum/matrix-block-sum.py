@@ -1,6 +1,7 @@
 
 class Solution:
     def matrixBlockSum(self, mat: list[list[int]], k: int) -> list[list[int]]:
+        # return self.bruteforceSolution(mat, k)
         return self.prefixSumSolution(mat, k)
 
     def bruteforceSolution(self, mat, k):
