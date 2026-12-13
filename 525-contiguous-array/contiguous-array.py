@@ -1,19 +1,22 @@
 class Solution:
     def findMaxLength(self, nums: List[int]) -> int:
-        preFixHash = {0: -1}
-
-        maxLen = 0 
-        preSum = 0
-
+        return self.prefixSumSolution(nums)
+    
+    def prefixSumSolution(self, nums):
+        prefixSumHash = {0:-1}
+        currentSum = 0
+        maxLen = 0
         for i in range(len(nums)):
             if nums[i] == 0:
-                preSum -= 1
+                currentSum -= 1
             else:
-                preSum += nums[i]
+                currentSum += 1
             
-            if preSum in preFixHash:
-                maxLen = max(maxLen, i - preFixHash[preSum])
-            else:
-                preFixHash[preSum] = i
-            # print(maxLen)
+            if currentSum in prefixSumHash:
+                maxLen = max(i - prefixSumHash[currentSum], maxLen)
+            
+            if currentSum not in prefixSumHash:
+                prefixSumHash[currentSum] = i
+        print(maxLen)
         return maxLen
+
